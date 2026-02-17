@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lakay Tax Services – Tax & ITIN Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Lakay Tax Services offers professional tax preparation, ITIN services, and small business support with online booking and secure document upload." />
+  <style>
+    :root {
+      --primary: #b30000;      /* Red */
+      --primary-dark: #7a0000; /* Darker red */
+      --accent: #d4af37;       /* Gold */
+      --bg: #faf7f2;
+      --text: #222;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 2px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--primary);
+      letter-spacing: 0.03em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #444;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .lang-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #444;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .lang-btn.active {
+      border-color: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 600;
+      background: #fff5dd;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      background: #fff;
+      display: inline-block;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    section {
+      margin-top: 3rem;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-intro {
+      margin-bottom: 1.5rem;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2.5rem;
+      padding: 2.5rem 0 1.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+
+    .hero-highlight {
+      background: #fff3e0;
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .hero-actions {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-side {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      font-size: 0.9rem;
+    }
+
+    .hero-side h2 {
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .hero-side ul {
+      list-style: none;
+    }
+
+    .hero-side li {
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-side li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      padding: 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      margin-bottom: 0.4rem;
+      display: inline-block;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: flex-start;
+    }
+
+    .list-check {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .list-check li {
+      margin-bottom: 0.4rem;
+    }
+
+    .list-check li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .price-label {
+      font-weight: 600;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: var(--primary-dark);
+    }
+
+    form {
+      display: grid;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 0.15rem;
+      display: block;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.55rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    footer {
+      background: var(--primary-dark);
+      color: #f8e9d0;
+      padding: 1.5rem 1.25rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-inner a {
+      color: #ffe9b3;
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none; /* keep nav simple on small screens */
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo" data-i18n="brandName">Lakay Tax Services</div>
+    <nav>
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="#faq" data-i18n="navFAQ">FAQ</a>
+      <a href="#upload" data-i18n="navUpload">Upload Documents</a>
+      <a href="#booking" class="btn-primary" data-i18n="navBook">Book Online</a>
+      <div class="lang-switch">
+        <span data-i18n="langLabel">Language:</span>
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ht">Kreyòl</button>
+        <button class="lang-btn" data-lang="es">Español</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div>
+      <div class="hero-highlight" data-i18n="heroHighlight">
+        Trusted tax preparation & ITIN services for individuals, families, and small businesses.
+      </div>
+      <h1 data-i18n="heroTitle">
+        Reliable, accurate, and stress‑free tax services.
+      </h1>
+      <p data-i18n="heroText">
+        Lakay Tax Services helps you file confidently — maximizing your refund, minimizing stress, and ensuring every detail is handled with care.
+      </p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary" data-i18n="heroBookBtn">Book an appointment</a>
+        <a href="#services" class="btn-outline" data-i18n="heroServicesBtn">View services</a>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <h2 data-i18n="heroSideTitle">We specialize in:</h2>
+      <ul>
+        <li data-i18n="heroSide1">Individual & family tax returns</li>
+        <li data-i18n="heroSide2">Self‑employed & small business filings</li>
+        <li data-i18n="heroSide3">ITIN applications & renewals</li>
+        <li data-i18n="heroSide4">Amended & prior‑year returns</li>
+        <li data-i18n="heroSide5">Virtual & in‑person appointments</li>
+      </ul>
+    </aside>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 data-i18n="servicesTitle">Our services</h2>
+    <p class="section-intro" data-i18n="servicesIntro">
+      Whether you’re filing for the first time, running a small business, or need help with an ITIN, we’ll walk you through every step in clear, simple language.
+    </p>
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge" data-i18n="servicesBadge1">Individuals</span>
+        <h3 data-i18n="servicesCard1Title">Personal tax preparation</h3>
+        <p data-i18n="servicesCard1Text">
+          Federal and state returns for individuals and families, including all eligible credits and deductions.
+        </p>
+      </div>
+      <div class="card">
+        <span class="badge" data-i18n="servicesBadge2">Business</span>
+        <h3 data-i18n="servicesCard2Title">Self‑employed & small business</h3>
+        <p data-i18n="servicesCard2Text">
+          Schedule C, 1099 income, side‑hustles, and small business returns with year‑round support.
+        </p>
+      </div>
+      <div class="card">
+        <span class="badge" data-i18n="servicesBadge3">ITIN</span>
+        <h3 data-i18n="servicesCard3Title">ITIN applications & renewals</h3>
+        <p data-i18n="servicesCard3Text">
+          Guidance with Form W‑7, required documents, and renewals so your application is complete and less likely to be delayed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY / BIO -->
+  <section id="why-us">
+    <h2 data-i18n="whyTitle">Why choose Lakay Tax Services</h2>
+    <div class="two-col">
+      <div>
+        <p class="section-intro" data-i18n="whyIntro">
+          Taxes can feel confusing and stressful. Our job is to make them clear, accurate, and as simple as possible for you.
+        </p>
+        <ul class="list-check">
+          <li data-i18n="why1">Clear, upfront pricing with no surprise fees.</li>
+          <li data-i18n="why2">Year‑round support for IRS and state letters.</li>
+          <li data-i18n="why3">Flexible appointments: evenings, weekends, and virtual options.</li>
+          <li data-i18n="why4">Experience with ITINs, mixed‑status families, and self‑employed clients.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-i18n="bioTitle">Meet your tax professional</h3>
+        <p data-i18n="bioText1">
+          At Lakay Tax Services, you work with a dedicated tax professional who takes time to understand your situation and goals.
+        </p>
+        <p data-i18n="bioText2">
+          We believe in education, transparency, and respect. You’ll always know what we’re doing, why we’re doing it, and what your options are.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2 data-i18n="pricingTitle">Pricing overview</h2>
+    <p class="section-intro" data-i18n="pricingIntro">
+      Every situation is unique, but here is a general guide to our pricing. You’ll receive a clear quote before we file anything.
+    </p>
+    <div class="card">
+      <div class="price-row">
+        <span class="price-label" data-i18n="pricingItem1Label">Individual tax return (Form 1040)</span>
+        <span data-i18n="pricingItem1Price">Starting at $150</span>
+      </div>
+      <div class="price-row">
+        <span class="price-label" data-i18n="pricingItem2Label">Self‑employed / small business</span>
+        <span data-i18n="pricingItem2Price">Starting at $250</span>
+      </div>
+      <div class="price-row">
+        <span class="price-label" data-i18n="pricingItem3Label">ITIN application or renewal (Form W‑7)</span>
+        <span data-i18n="pricingItem3Price">Starting at $120</span>
+      </div>
+      <div class="price-row">
+        <span class="price-label" data-i18n="pricingItem4Label">Amended or prior‑year return</span>
+        <span data-i18n="pricingItem4Price">Quoted after review</span>
+      </div>
+      <p style="margin-top:0.75rem; font-size:0.85rem;" data-i18n="pricingNote">
+        Final pricing depends on the complexity of your return and the number of forms required.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <div class="faq-item">
+      <div class="faq-q" data-i18n="faq1Q">What should I bring to my appointment?</div>
+      <div data-i18n="faq1A">
+        Bring a photo ID, Social Security or ITIN information, W‑2s, 1099s, records of other income, and last year’s tax return if you have it.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-i18n="faq2Q">Do you offer virtual appointments?</div>
+      <div data-i18n="faq2A">
+        Yes. We offer virtual appointments and secure document upload so you can complete your taxes from home.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" data-i18n="faq3Q">Can you help with ITIN applications and renewals?</div>
+      <div data-i18n="faq3A">
+        Yes. We guide you through Form W‑7, help you gather the right documents, and prepare a complete application package.
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <h2 data-i18n="bookingTitle">Book an appointment</h2>
+    <p class="section-intro" data-i18n="bookingIntro">
+      Use our online booking link to choose a time that works for you. You can select in‑person or virtual appointments.
+    </p>
+    <p>
+      <a href="YOUR_CALENDLY_LINK_HERE" class="btn-primary" target="_blank" rel="noopener" data-i18n="bookingBtn">
+        Schedule now with Calendly
+      </a>
+    </p>
+    <p style="margin-top:0.75rem; font-size:0.85rem;" data-i18n="bookingNote">
+      Replace the link above with your actual Calendly booking URL once it is set up.
+    </p>
+  </section>
+
+  <!-- UPLOAD -->
+  <section id="upload">
+    <h2 data-i18n="uploadTitle">Secure document upload</h2>
+    <p class="section-intro" data-i18n="uploadIntro">
+      Upload your tax documents safely using our secure OneDrive file request. Only Lakay Tax Services can see the files you submit.
+    </p>
+    <div class="card">
+      <p data-i18n="uploadListIntro">
+        You can upload:
+      </p>
+      <ul class="list-check">
+        <li data-i18n="uploadItem1">W‑2s, 1099s, and other income forms</li>
+        <li data-i18n="uploadItem2">Photo ID and ITIN or Social Security documents</li>
+        <li data-i18n="uploadItem3">Prior‑year tax returns</li>
+        <li data-i18n="uploadItem4">Any additional documents we request</li>
+      </ul>
+      <p style="margin-top:0.75rem;">
+        <a href="https://onedrive.live.com/?id=%2Fpersonal%2Ffe09e7f4be627c3d%2FDocuments%2FClient%20Document%20Uploads&view=0"
+           class="btn-primary" target="_blank" rel="noopener" data-i18n="uploadBtn">
+          Upload documents securely
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 data-i18n="contactTitle">Contact us</h2>
+    <div class="two-col">
+      <form>
+        <div>
+          <label for="name" data-i18n="contactNameLabel">Full name</label>
+          <input id="name" type="text" placeholder="" data-i18n-placeholder="contactNamePlaceholder" />
+        </div>
+        <div>
+          <label for="email" data-i18n="contactEmailLabel">Email</label>
+          <input id="email" type="email" placeholder="" data-i18n-placeholder="contactEmailPlaceholder" />
+        </div>
+        <div>
+          <label for="phone" data-i18n="contactPhoneLabel">Phone</label>
+          <input id="phone" type="tel" placeholder="" data-i18n-placeholder="contactPhonePlaceholder" />
+        </div>
+        <div>
+          <label for="service" data-i18n="contactServiceLabel">What do you need help with?</label>
+          <select id="service">
+            <option data-i18n="contactService1">Individual tax return</option>
+            <option data-i18n="contactService2">Self‑employed / small business</option>
+            <option data-i18n="contactService3">ITIN application or renewal</option>
+            <option data-i18n="contactService4">Amended or prior‑year return</option>
+            <option data-i18n="contactService5">Other / not sure</option>
+          </select>
+        </div>
+        <div>
+          <label for="message" data-i18n="contactMessageLabel">Message</label>
+          <textarea id="message" data-i18n-placeholder="contactMessagePlaceholder"></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn-primary" data-i18n="contactSubmitBtn">Send message</button>
+        </div>
+      </form>
+      <div class="card">
+        <h3 data-i18n="contactCardTitle">Lakay Tax Services</h3>
+        <p>
+          <strong data-i18n="contactLocationLabel">Location:</strong>
+          <span data-i18n="contactLocationValue">Mission Bend, TX</span>
+        </p>
+        <p style="margin-top:0.5rem;">
+          <strong data-i18n="contactHoursLabel">Hours (tax season):</strong><br />
+          <span data-i18n="contactHoursValue">
+            Mon–Fri: 9:00 am – 7:00 pm<br />
+            Sat: 10:00 am – 4:00 pm
+          </span>
+        </p>
+        <p style="margin-top:0.75rem;" data-i18n="contactNote">
+          Add your real phone number, email, and office address here when you’re ready to go live.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      © <span id="year"></span> <span data-i18n="brandName">Lakay Tax Services</span>. <span data-i18n="footerRights">All rights reserved.</span>
+    </div>
+    <div data-i18n="footerDisclaimer">
+      Disclaimer: This website is for informational purposes only and does not constitute legal or tax advice.
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const translations = {
+    en: {
+      brandName: "Lakay Tax Services",
+      navServices: "Services",
+      navPricing: "Pricing",
+      navFAQ: "FAQ",
+      navUpload: "Upload Documents",
+      navBook: "Book Online",
+      langLabel: "Language:",
+      heroHighlight: "Trusted tax preparation & ITIN services for individuals, families, and small businesses.",
+      heroTitle: "Reliable, accurate, and stress‑free tax services.",
+      heroText: "Lakay Tax Services helps you file confidently — maximizing your refund, minimizing stress, and ensuring every detail is handled with care.",
+      heroBookBtn: "Book an appointment",
+      heroServicesBtn: "View services",
+      heroSideTitle: "We specialize in:",
+      heroSide1: "Individual & family tax returns",
+      heroSide2: "Self‑employed & small business filings",
+      heroSide3: "ITIN applications & renewals",
+      heroSide4: "Amended & prior‑year returns",
+      heroSide5: "Virtual & in‑person appointments",
+
+      servicesTitle: "Our services",
+      servicesIntro: "Whether you’re filing for the first time, running a small business, or need help with an ITIN, we’ll walk you through every step in clear, simple language.",
+      servicesBadge1: "Individuals",
+      servicesBadge2: "Business",
+      servicesBadge3: "ITIN",
+      servicesCard1Title: "Personal tax preparation",
+      servicesCard1Text: "Federal and state returns for individuals and families, including all eligible credits and deductions.",
+      servicesCard2Title: "Self‑employed & small business",
+      servicesCard2Text: "Schedule C, 1099 income, side‑hustles, and small business returns with year‑round support.",
+      servicesCard3Title: "ITIN applications & renewals",
+      servicesCard3Text: "Guidance with Form W‑7, required documents, and renewals so your application is complete and less likely to be delayed.",
+
+      whyTitle: "Why choose Lakay Tax Services",
+      whyIntro: "Taxes can feel confusing and stressful. Our job is to make them clear, accurate, and as simple as possible for you.",
+      why1: "Clear, upfront pricing with no surprise fees.",
+      why2: "Year‑round support for IRS and state letters.",
+      why3: "Flexible appointments: evenings, weekends, and virtual options.",
+      why4: "Experience with ITINs, mixed‑status families, and self‑employed clients.",
+
+      bioTitle: "Meet your tax professional",
+      bioText1: "At Lakay Tax Services, you work with a dedicated tax professional who takes time to understand your situation and goals.",
+      bioText2: "We believe in education, transparency, and respect. You’ll always know what we’re doing, why we’re doing it, and what your options are.",
+
+      pricingTitle: "Pricing overview",
+      pricingIntro: "Every situation is unique, but here is a general guide to our pricing. You’ll receive a clear quote before we file anything.",
+      pricingItem1Label: "Individual tax return (Form 1040)",
+      pricingItem1Price: "Starting at $150",
+      pricingItem2Label: "Self‑employed / small business",
+      pricingItem2Price: "Starting at $250",
+      pricingItem3Label: "ITIN application or renewal (Form W‑7)",
+      pricingItem3Price: "Starting at $120",
+      pricingItem4Label: "Amended or prior‑year return",
+      pricingItem4Price: "Quoted after review",
+      pricingNote: "Final pricing depends on the complexity of your return and the number of forms required.",
+
+      faqTitle: "Frequently asked questions",
+      faq1Q: "What should I bring to my appointment?",
+      faq1A: "Bring a photo ID, Social Security or ITIN information, W‑2s, 1099s, records of other income, and last year’s tax return if you have it.",
+      faq2Q: "Do you offer virtual appointments?",
+      faq2A: "Yes. We offer virtual appointments and secure document upload so you can complete your taxes from home.",
+      faq3Q: "Can you help with ITIN applications and renewals?",
+      faq3A: "Yes. We guide you through Form W‑7, help you gather the right documents, and prepare a complete application package.",
+
+      bookingTitle: "Book an appointment",
+      bookingIntro: "Use our online booking link to choose a time that works for you. You can select in‑person or virtual appointments.",
+      bookingBtn: "Schedule now with Calendly",
+      bookingNote: "Replace the link above with your actual Calendly booking URL once it is set up.",
+
+      uploadTitle: "Secure document upload",
+      uploadIntro: "Upload your tax documents safely using our secure OneDrive file request. Only Lakay Tax Services can see the files you submit.",
+      uploadListIntro: "You can upload:",
+      uploadItem1: "W‑2s, 1099s, and other income forms",
+      uploadItem2: "Photo ID and ITIN or Social Security documents",
+      uploadItem3: "Prior‑year tax returns",
+      uploadItem4: "Any additional documents we request",
+      uploadBtn: "Upload documents securely",
+
+      contactTitle: "Contact us",
+      contactNameLabel: "Full name",
+      contactNamePlaceholder: "Your name",
+      contactEmailLabel: "Email",
+      contactEmailPlaceholder: "you@example.com",
+      contactPhoneLabel: "Phone",
+      contactPhonePlaceholder: "(xxx) xxx‑xxxx",
+      contactServiceLabel: "What do you need help with?",
+      contactService1: "Individual tax return",
+      contactService2: "Self‑employed / small business",
+      contactService3: "ITIN application or renewal",
+      contactService4: "Amended or prior‑year return",
+      contactService5: "Other / not sure",
+      contactMessageLabel: "Message",
+      contactMessagePlaceholder: "Tell us about your situation or preferred dates/times.",
+      contactSubmitBtn: "Send message",
+      contactCardTitle: "Lakay Tax Services",
+      contactLocationLabel: "Location:",
+      contactLocationValue: "Mission Bend, TX",
+      contactHoursLabel: "Hours (tax season):",
+      contactHoursValue: "Mon–Fri: 9:00 am – 7:00 pm\nSat: 10:00 am – 4:00 pm",
+      contactNote: "Add your real phone number, email, and office address here when you’re ready to go live.",
+
+      footerRights: "All rights reserved.",
+      footerDisclaimer: "Disclaimer: This website is for informational purposes only and does not constitute legal or tax advice."
+    },
+
+    ht: {
+      brandName: "Lakay Tax Services",
+      navServices: "Sèvis",
+      navPricing: "Pri",
+      navFAQ: "Kesyon yo poze souvan",
+      navUpload: "Telechaje dokiman",
+      navBook: "Pran randevou",
+      langLabel: "Lang:",
+      heroHighlight: "Sèvis deklarasyon taks ak ITIN serye pou moun, fanmi, ak ti biznis.",
+      heroTitle: "Sèvis taks serye, egzat, san estrès.",
+      heroText: "Lakay Tax Services ede ou fè deklarasyon ou ak konfyans — pou ogmante ranbousman ou, diminye estrès, epi asire chak detay byen fèt.",
+      heroBookBtn: "Pran randevou",
+      heroServicesBtn: "Gade sèvis yo",
+      heroSideTitle: "Nou espesyalize nan:",
+      heroSide1: "Deklarasyon taks pou moun ak fanmi",
+      heroSide2: "Deklarasyon pou travayè endepandan ak ti biznis",
+      heroSide3: "Demann ak renouvèlman ITIN",
+      heroSide4: "Deklarasyon korije ak ane anvan yo",
+      heroSide5: "Randevou an pèsòn oswa sou entènèt",
+
+      servicesTitle: "Sèvis nou yo",
+      servicesIntro: "Kit se premye fwa w ap fè taks ou, ou gen yon ti biznis, oswa ou bezwen èd ak ITIN, nou mache avè w etap pa etap nan lang ki senp.",
+      servicesBadge1: "Moun",
+      servicesBadge2: "Biznis",
+      servicesBadge3: "ITIN",
+      servicesCard1Title: "Deklarasyon taks pou moun",
+      servicesCard1Text: "Deklarasyon taks federal ak eta pou moun ak fanmi, ak tout kredi ak dediksyon ou kalifye pou yo.",
+      servicesCard2Title: "Travayè endepandan & ti biznis",
+      servicesCard2Text: "Schedule C, revni 1099, ti biznis ak aktivite sou kote, ak sipò pandan tout ane a.",
+      servicesCard3Title: "Demann & renouvèlman ITIN",
+      servicesCard3Text: "Konsèy sou fòm W‑7, dokiman ou bezwen yo, ak renouvèlman pou dosye ou pi konplè epi gen mwens reta.",
+
+      whyTitle: "Poukisa chwazi Lakay Tax Services",
+      whyIntro: "Taks ka bay tèt chaje. Travay nou se fè yo klè, egzat, epi pi senp pou ou.",
+      why1: "Pri klè davans, san frè kache.",
+      why2: "Sipò pandan tout ane a pou lèt IRS ak leta.",
+      why3: "Randevou fleksib: aswè, wikenn, ak sou entènèt.",
+      why4: "Eksperyans ak ITIN, fanmi ak estati melanje, ak travayè endepandan.",
+
+      bioTitle: "Rankontre pwofesyonèl taks ou",
+      bioText1: "Lakay Tax Services se yon pwofesyonèl taks ki pran tan pou konprann sitiyasyon ou ak objektif ou.",
+      bioText2: "Nou kwè nan edikasyon, transparans, ak respè. W ap toujou konnen sa n ap fè, poukisa n ap fè li, ak ki opsyon ou genyen.",
+
+      pricingTitle: "Apèsi sou pri yo",
+      pricingIntro: "Chak dosye diferan, men men yon gid jeneral sou pri nou yo. W ap resevwa yon estimasyon klè anvan nou soumèt deklarasyon ou.",
+      pricingItem1Label: "Deklarasyon taks pou moun (Fòm 1040)",
+      pricingItem1Price: "Kòmanse a $150",
+      pricingItem2Label: "Travayè endepandan / ti biznis",
+      pricingItem2Price: "Kòmanse a $250",
+      pricingItem3Label: "Demann oswa renouvèlman ITIN (Fòm W‑7)",
+      pricingItem3Price: "Kòmanse a $120",
+      pricingItem4Label: "Deklarasyon korije oswa ane anvan",
+      pricingItem4Price: "Pri apre nou revize dosye a",
+      pricingNote: "Pri final depann de konpleksite dosye ou ak kantite fòm nou bezwen ranpli.",
+
+      faqTitle: "Kesyon yo poze souvan",
+      faq1Q: "Kisa mwen dwe pote lè m vini nan randevou a?",
+      faq1A: "Pote yon pyès idantite ak foto, enfòmasyon Sekirite Sosyal oswa ITIN, fòm W‑2, 1099, lòt prèv revni, ak deklarasyon ane pase a si ou genyen li.",
+      faq2Q: "Èske nou ofri randevou sou entènèt?",
+      faq2A: "Wi. Nou ofri randevou sou entènèt ak telechajman dokiman an sekirite pou ou ka fè taks ou lakay ou.",
+      faq3Q: "Èske nou ka ede ak demann ak renouvèlman ITIN?",
+      faq3A: "Wi. Nou gide w nan fòm W‑7, ede w rasanble bon dokiman yo, epi prepare yon dosye konplè.",
+
+      bookingTitle: "Pran randevou",
+      bookingIntro: "Sèvi ak lyen randevou sou entènèt nou an pou chwazi yon lè ki bon pou ou. Ou ka chwazi randevou an pèsòn oswa sou entènèt.",
+      bookingBtn: "Pran randevou sou Calendly",
+      bookingNote: "Ranplase lyen an pi wo a ak lyen Calendly ou a lè li pare.",
+
+      uploadTitle: "Telechaje dokiman ou an sekirite",
+      uploadIntro: "Telechaje dokiman taks ou yo an sekirite atravè OneDrive. Se sèlman Lakay Tax Services ki ka wè fichye ou yo.",
+      uploadListIntro: "Ou ka telechaje:",
+      uploadItem1: "Fòm W‑2, 1099, ak lòt fòm revni",
+      uploadItem2: "Pyès idantite ak dokiman ITIN oswa Sekirite Sosyal",
+      uploadItem3: "Deklarasyon taks ane anvan yo",
+      uploadItem4: "Nenpòt lòt dokiman nou mande w",
+      uploadBtn: "Telechaje dokiman yo an sekirite",
+
+      contactTitle: "Kontakte nou",
+      contactNameLabel: "Non konplè",
+      contactNamePlaceholder: "Non ou",
+      contactEmailLabel: "Imèl",
+      contactEmailPlaceholder: "ou@example.com",
+      contactPhoneLabel: "Telefòn",
+      contactPhonePlaceholder: "(xxx) xxx‑xxxx",
+      contactServiceLabel: "Ki sa ou bezwen èd ladan l?",
+      contactService1: "Deklarasyon taks pou moun",
+      contactService2: "Travayè endepandan / ti biznis",
+      contactService3: "Demann oswa renouvèlman ITIN",
+      contactService4: "Deklarasyon korije oswa ane anvan",
+      contactService5: "Lòt / mwen pa sèten",
+      contactMessageLabel: "Mesaj",
+      contactMessagePlaceholder: "Rakonte nou sitiyasyon ou oswa lè ou ta renmen pran randevou.",
+      contactSubmitBtn: "Voye mesaj la",
+      contactCardTitle: "Lakay Tax Services",
+      contactLocationLabel: "Kote:",
+      contactLocationValue: "Mission Bend, TX",
+      contactHoursLabel: "Orè (sezon taks):",
+      contactHoursValue: "Lendi–Vandredi: 9:00 am – 7:00 pm\nSamdi: 10:00 am – 4:00 pm",
+      contactNote: "Ajoute nimewo telefòn ou, imèl ou, ak adrès biwo ou isit la lè ou pare pou l sou entènèt.",
+
+      footerRights: "Tout dwa rezève.",
+      footerDisclaimer: "Avertisman: Sitwèb sa a se pou enfòmasyon sèlman, li pa ranplase konsèy legal oswa konsèy taks."
+    },
+
+    es: {
+      brandName: "Lakay Tax Services",
+      navServices: "Servicios",
+      navPricing: "Precios",
+      navFAQ: "Preguntas frecuentes",
+      navUpload: "Subir documentos",
+      navBook: "Reservar cita",
+      langLabel: "Idioma:",
+      heroHighlight: "Servicios confiables de preparación de impuestos e ITIN para personas, familias y pequeños negocios.",
+      heroTitle: "Servicios de impuestos confiables, precisos y sin estrés.",
+      heroText: "Lakay Tax Services le ayuda a declarar con confianza — maximizando su reembolso, reduciendo el estrés y cuidando cada detalle.",
+      heroBookBtn: "Reservar una cita",
+      heroServicesBtn: "Ver servicios",
+      heroSideTitle: "Nos especializamos en:",
+      heroSide1: "Declaraciones de impuestos para personas y familias",
+      heroSide2: "Declaraciones para trabajadores por cuenta propia y pequeños negocios",
+      heroSide3: "Solicitudes y renovaciones de ITIN",
+      heroSide4: "Declaraciones enmendadas y de años anteriores",
+      heroSide5: "Citas presenciales y virtuales",
+
+      servicesTitle: "Nuestros servicios",
+      servicesIntro: "Ya sea su primera vez declarando, que tenga un pequeño negocio o necesite ayuda con un ITIN, le guiamos paso a paso con un lenguaje claro.",
+      servicesBadge1: "Personas",
+      servicesBadge2: "Negocios",
+      servicesBadge3: "ITIN",
+      servicesCard1Title: "Preparación de impuestos personales",
+      servicesCard1Text: "Declaraciones federales y estatales para personas y familias, con todos los créditos y deducciones disponibles.",
+      servicesCard2Title: "Trabajadores por cuenta propia y pequeños negocios",
+      servicesCard2Text: "Schedule C, ingresos 1099, pequeños negocios y trabajos adicionales, con apoyo durante todo el año.",
+      servicesCard3Title: "Solicitudes y renovaciones de ITIN",
+      servicesCard3Text: "Asesoría con el Formulario W‑7, documentos requeridos y renovaciones para que su solicitud esté completa y tenga menos retrasos.",
+
+      whyTitle: "Por qué elegir Lakay Tax Services",
+      whyIntro: "Los impuestos pueden ser confusos y estresantes. Nuestro trabajo es hacerlos claros, precisos y lo más sencillos posible para usted.",
+      why1: "Precios claros por adelantado, sin cargos ocultos.",
+      why2: "Apoyo durante todo el año para cartas del IRS y del estado.",
+      why3: "Citas flexibles: tardes, fines de semana y opciones virtuales.",
+      why4: "Experiencia con ITIN, familias de estatus mixto y trabajadores por cuenta propia.",
+
+      bioTitle: "Conozca a su profesional de impuestos",
+      bioText1: "En Lakay Tax Services trabajará con un profesional de impuestos dedicado que se toma el tiempo para entender su situación y sus metas.",
+      bioText2: "Creemos en la educación, la transparencia y el respeto. Siempre sabrá qué estamos haciendo, por qué lo hacemos y cuáles son sus opciones.",
+
+      pricingTitle: "Resumen de precios",
+      pricingIntro: "Cada caso es diferente, pero aquí tiene una guía general de nuestros precios. Recibirá un presupuesto claro antes de presentar su declaración.",
+      pricingItem1Label: "Declaración de impuestos individual (Formulario 1040)",
+      pricingItem1Price: "Desde $150",
+      pricingItem2Label: "Trabajador por cuenta propia / pequeño negocio",
+      pricingItem2Price: "Desde $250",
+      pricingItem3Label: "Solicitud o renovación de ITIN (Formulario W‑7)",
+      pricingItem3Price: "Desde $120",
+      pricingItem4Label: "Declaración enmendada o de años anteriores",
+      pricingItem4Price: "Precio después de revisar el caso",
+      pricingNote: "El precio final depende de la complejidad de su declaración y la cantidad de formularios necesarios.",
+
+      faqTitle: "Preguntas frecuentes",
+      faq1Q: "¿Qué debo llevar a mi cita?",
+      faq1A: "Lleve una identificación con foto, información de Seguro Social o ITIN, formularios W‑2, 1099, otros comprobantes de ingresos y la declaración del año anterior si la tiene.",
+      faq2Q: "¿Ofrecen citas virtuales?",
+      faq2A: "Sí. Ofrecemos citas virtuales y carga segura de documentos para que pueda hacer sus impuestos desde casa.",
+      faq3Q: "¿Pueden ayudar con solicitudes y renovaciones de ITIN?",
+      faq3A: "Sí. Le guiamos con el Formulario W‑7, le ayudamos a reunir los documentos correctos y preparamos un paquete completo.",
+
+      bookingTitle: "Reservar una cita",
+      bookingIntro: "Use nuestro enlace de reservas en línea para elegir el horario que mejor le funcione. Puede elegir citas presenciales o virtuales.",
+      bookingBtn: "Reservar ahora con Calendly",
+      bookingNote: "Reemplace el enlace de arriba con su enlace real de Calendly cuando esté listo.",
+
+      uploadTitle: "Subir documentos de forma segura",
+      uploadIntro: "Suba sus documentos de impuestos de forma segura mediante nuestra solicitud de archivos en OneDrive. Solo Lakay Tax Services puede ver los archivos que envía.",
+      uploadListIntro: "Puede subir:",
+      uploadItem1: "Formularios W‑2, 1099 y otros formularios de ingresos",
+      uploadItem2: "Identificación con foto y documentos de ITIN o Seguro Social",
+      uploadItem3: "Declaraciones de impuestos de años anteriores",
+      uploadItem4: "Cualquier otro documento que le solicitemos",
+      uploadBtn: "Subir documentos de forma segura",
+
+      contactTitle: "Contáctenos",
+      contactNameLabel: "Nombre completo",
+      contactNamePlaceholder: "Su nombre",
+      contactEmailLabel: "Correo electrónico",
+      contactEmailPlaceholder: "usted@example.com",
+      contactPhoneLabel: "Teléfono",
+      contactPhonePlaceholder: "(xxx) xxx‑xxxx",
+      contactServiceLabel: "¿En qué necesita ayuda?",
+      contactService1: "Declaración de impuestos individual",
+      contactService2: "Trabajador por cuenta propia / pequeño negocio",
+      contactService3: "Solicitud o renovación de ITIN",
+      contactService4: "Declaración enmendada o de años anteriores",
+      contactService5: "Otro / no estoy seguro",
+      contactMessageLabel: "Mensaje",
+      contactMessagePlaceholder: "Cuéntenos sobre su situación o sus horarios preferidos.",
+      contactSubmitBtn: "Enviar mensaje",
+      contactCardTitle: "Lakay Tax Services",
+      contactLocationLabel: "Ubicación:",
+      contactLocationValue: "Mission Bend, TX",
+      contactHoursLabel: "Horario (temporada de impuestos):",
+      contactHoursValue: "Lunes–Viernes: 9:00 am – 7:00 pm\nSábado: 10:00 am – 4:00 pm",
+      contactNote: "Agregue aquí su número de teléfono real, correo electrónico y dirección de oficina cuando esté listo para publicar.",
+
+      footerRights: "Todos los derechos reservados.",
+      footerDisclaimer: "Aviso: Este sitio web es solo para fines informativos y no constituye asesoría legal ni fiscal."
+    }
+  };
+
+  function applyTranslations(lang) {
+    const dict = translations[lang] || translations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key]) {
+        el.placeholder = dict[key];
+      }
+    });
+  }
+
+  const langButtons = document.querySelectorAll(".lang-btn");
+  langButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const lang = btn.getAttribute("data-lang");
+      langButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyTranslations(lang);
+    });
+  });
+
+  applyTranslations("en");
+</script>
+</body>
+</html>
